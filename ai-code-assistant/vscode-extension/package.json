@@ -1,0 +1,86 @@
+{
+  "name": "ai-code-assistant",
+  "displayName": "AI Code Assistant",
+  "description": "A private GitHub Copilot alternative with advanced AI capabilities",
+  "version": "0.1.0",
+  "publisher": "ai-code-assistant",
+  "icon": "media/icon.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-username/ai-code-assistant"
+  },
+  "homepage": "https://github.com/your-username/ai-code-assistant#readme",
+  "bugs": {
+    "url": "https://github.com/your-username/ai-code-assistant/issues"
+  },
+  "license": "MIT",
+  "galleryBanner": {
+    "theme": "dark",
+    "color": "#0078d4"
+  },
+  "keywords": ["ai", "code", "assistant", "copilot", "llm", "huggingface"],
+  "engines": {
+    "vscode": "^1.88.0"
+  },
+  "categories": ["Other"],
+  "activationEvents": [
+    "onCommand:ai-code-assistant.askAI",
+    "onCommand:ai-code-assistant.explainCode",
+    "onCommand:ai-code-assistant.generateCode",
+    "onCommand:ai-code-assistant.fixBug",
+    "onCommand:ai-code-assistant.refactorCode",
+    "onCommand:ai-code-assistant.reviewCode"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "ai-code-assistant.askAI",
+        "title": "Ask AI"
+      },
+      {
+        "command": "ai-code-assistant.explainCode",
+        "title": "Explain Code"
+      },
+      {
+        "command": "ai-code-assistant.generateCode",
+        "title": "Generate Code"
+      },
+      {
+        "command": "ai-code-assistant.fixBug",
+        "title": "Fix Bug"
+      },
+      {
+        "command": "ai-code-assistant.refactorCode",
+        "title": "Refactor Code"
+      },
+      {
+        "command": "ai-code-assistant.reviewCode",
+        "title": "Review Code"
+      }
+    ],
+    "views": {
+      "sidebar": [
+        {
+          "id": "ai-code-assistant-sidebar",
+          "label": "AI Code Assistant"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile && npm run lint",
+    "lint": "eslint src --ext .ts",
+    "test": "node ./out/test/runTest.js"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.88.0",
+    "@typescript-eslint/eslint-plugin": "^7.0.0",
+    "@typescript-eslint/parser": "^7.0.0",
+    "eslint": "^8.0.0",
+    "typescript": "^5.0.0"
+  }
+}

@@ -1,0 +1,59 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ai-code-assistant-backend
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: ai-code-assistant-backend
+  template:
+    metadata:
+      labels:
+        app: ai-code-assistant-backend
+    spec:
+      containers:
+      - name: backend
+        image: ai-code-assistant:latest
+        ports:
+        - containerPort: 8000
+        env:
+        - name: HF_API_KEY
+          valueFrom:
+            secretKeyRef:
+              name: ai-code-assistant-secrets
+              key: hf-api-key
+        - name: MODEL
+          value: "qwen2.5-coder"
+        - name: BACKEND_HOST
+          value: "0.0.0.0"
+        - name: BACKEND_PORT
+          value: "8000"
+        volumeMounts:
+        - name: chroma-data
+          mountPath: /app/vector_database/chroma
+        - name: knowledge-data
+          mountPath: /app/knowledge
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: ai-code-assistant-backend
+spec:
+  selector:
+    app: ai-code-assistant-backend
+  ports:
+  - port: 8000
+    targetPort: 8000
+  type: LoadBalancer
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: chroma-data
+spec:
+  accessModes:
+  - ReadWriteOnce
+  resources:
+    requests:
+      storage: 10Gi
